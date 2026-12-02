@@ -1,75 +1,39 @@
 {
   "routes": {
-    "/": {
+    "/Workspace": {
       "loginRequired": true,
-      "authz": ["/pages/see-homepage"]
-    },
-    "/AISearch": {
-      "loginRequired": true,
-      "authz": ["/pages/see-aisearch"]
-    },
-    "/Analysis": {
-      "loginRequired": true,
-      "authz": ["/pages/see-analysis"]
-    },
-    "/staticNotebook/(.*)": {
-      "loginRequired": true,
-      "authz": ["/pages/see-analysis"]
-    },
-    "/Crosswalk": {
-      "loginRequired": true,
-      "authz": ["/pages/see-crosswalk"]
-    },
-    "/DataConnections": {
-      "loginRequired": true,
-      "authz": ["/pages/see-dataconnections"]
-    },
-    "/DataDictionary": {
-      "loginRequired": true,
-      "authz": ["/pages/see-datadictionary"]
-    },
-    "/DataLibrary": {
-      "loginRequired": true,
-      "authz": ["/pages/see-datalibrary"]
-    },
-    "/Explorer": {
-      "loginRequired": true,
-      "authz": ["/pages/see-explorer"]
-    },
-    "/notebook": {
-      "loginRequired": true,
-      "authz": ["/workspace"]
-    },
-    "/Profile": {
-      "loginRequired": true
-    },
-    "/Query": {
-      "loginRequired": true,
-      "authz": ["/pages/see-query"]
-    },
-    "/Submission": {
-      "loginRequired": true,
-      "authz": ["/pages/see-submission"]
+      "authz": [
+        {
+          "resource": "/workspace",
+          "service": "jupyterhub",
+          "method": "access"
+        }
+      ],
+      "redirect403": "/WorkspaceRequestAccess"
     },
     "/Workspaces": {
       "loginRequired": true,
-      "authz": ["/pages/see-workspace"],
+      "authz": [
+        {
+          "resource": "/workspace",
+          "service": "jupyterhub",
+          "method": "access"
+        }
+      ],
       "redirect403": "/WorkspaceRequestAccess"
     },
     "/WorkspaceRequestAccess": {
       "loginRequired": true,
-      "authz": ["/pages/see-workspace-request-access"]
-    },
-    "/app/CohortDiscovery": {
-      "loginRequired": true,
-      "authz": ["/pages/see-cohortdiscovery"]
-    },
-    "/app/MetadataDictionary": {
-      "loginRequired": true,
-      "authz": ["/pages/see-metadatadictionary"]
+      "authz": [
+        {
+          "resource": "/workspace",
+          "service": "requestor",
+          "method": "create"
+        }
+      ]
     },
     "*": {
-      "loginRequired": false
+      "loginRequired": true
     }
   }
 }

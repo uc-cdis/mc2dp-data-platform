@@ -1,10 +1,10 @@
 {
   "pages": [
     {
-      "path": "/StaticTest",
-      "title": "Static Test Page",
-      "description": "Description of Static Test Page",
-      "htmlFile": "staticPages/staticTest.html"
+      "path": "/DataConnections",
+      "title": "Data Connections",
+      "description": "Data Connections",
+      "htmlFile": "staticPages/dataConnections.html"
     }
   ]
 }

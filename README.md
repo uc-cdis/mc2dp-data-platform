@@ -1,4 +1,4 @@
-
+# This repository will be archived all future changes will be done in the gitops config files
 
 This is the base REPOSITORY for Gen3.2 data commons.
 
